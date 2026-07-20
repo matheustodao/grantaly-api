@@ -1,0 +1,15 @@
+services:
+  database:
+    container_name: database_grantaly
+    image: postgres:18
+    ports:
+      - "5430:5432"
+    environment:
+      - POSTGRES_USER=${DATABASE_USER}
+      - POSTGRES_PASSWORD=${DATABASE_PASSWORD}
+      - POSTGRES_DB=${DATABASE_DB}
+    volumes:
+      - grantaly_data:/var/lib/postgresql
+
+volumes:
+  grantaly_data:
